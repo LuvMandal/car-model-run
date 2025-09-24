@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Car Viewer</title>
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation button -->
+    <button class="nav-button" id="navButton">View Details</button>
+
+    <!-- Main view: Full screen car -->
+    <div class="main-view" id="mainView">
+        <div class="model-container">
+            <model-viewer 
+                src="assets/2023_hyundai_creta.glb" 
+                auto-rotate 
+                camera-controls 
+                loading="eager"
+                reveal="auto">
+            </model-viewer>
+        </div>
+        <div class="basic-specs">
+            <h2>Performance Specs</h2>
+            <div class="spec-grid">
+                <div class="spec-item">
+                    <span>Mileage</span>
+                    <strong>18 MPG</strong>
+                </div>
+                <div class="spec-item">
+                    <span>Drivetrain</span>
+                    <strong>AWD</strong>
+                </div>
+                <div class="spec-item">
+                    <span>Transmission</span>
+                    <strong>7-Speed Auto</strong>
+                </div>
+                <div class="spec-item">
+                    <span>Fuel Type</span>
+                    <strong>Gasoline</strong>
+                </div>
+                <div class="spec-item">
+                    <span>Seating</span>
+                    <strong>5 Passengers</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail view: 70% car + 30% circular specs -->
+    <div class="detail-view" id="detailView" style="display: none;">
+        <!-- 70% Car Model -->
+        <div class="detail-car" style="width: 70%; height: 100vh; position: relative;">
+            <model-viewer 
+                src="assets/2023_hyundai_creta.glb" 
+                auto-rotate 
+                camera-controls 
+                loading="eager"
+                reveal="auto"
+                style="width: 100%; height: 100%;">
+            </model-viewer>
+            
+            <!-- Floating info cards on the car -->
+            <div class="floating-info" style="position: absolute; top: 20%; left: 10%; background: rgba(52, 152, 219, 0.9); padding: 10px 15px; border-radius: 20px; animation: float 3s ease-in-out infinite;">
+                <small>Ground Clearance</small><br>
+                <strong>190mm</strong>
+            </div>
+            
+            <div class="floating-info" style="position: absolute; top: 60%; right: 15%; background: rgba(231, 76, 60, 0.9); padding: 10px 15px; border-radius: 20px; animation: float 3s ease-in-out infinite 1s;">
+                <small>Wheelbase</small><br>
+                <strong>2610mm</strong>
+            </div>
+            
+            <div class="floating-info" style="position: absolute; bottom: 30%; left: 20%; background: rgba(46, 204, 113, 0.9); padding: 10px 15px; border-radius: 20px; animation: float 3s ease-in-out infinite 2s;">
+                <small>Boot Space</small><br>
+                <strong>433L</strong>
+            </div>
+        </div>
+        
+        <!-- 30% Detailed Specs -->
+        <div class="detail-specs" style="width: 30%; height: 100vh; background: rgba(0,0,0,0.8); overflow-y: auto; padding: 20px;">
+            <h2 style="color: #3498db; margin-bottom: 20px; text-align: center;">Detailed Specifications</h2>
+            
+            <!-- Engine Section -->
+            <div class="spec-section" style="margin-bottom: 25px; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; animation: slideInRight 0.6s ease-out;">
+                <h3 style="color: #e74c3c; margin-bottom: 10px;">Engine</h3>
+                <div class="spec-detail">Type: <strong>1.5L Turbo Petrol</strong></div>
+                <div class="spec-detail">Power: <strong>160 HP @ 5500 rpm</strong></div>
+                <div class="spec-detail">Torque: <strong>253 Nm @ 1500-3500 rpm</strong></div>
+                <div class="spec-detail">Cylinders: <strong>4 Inline</strong></div>
+            </div>
+
+            <!-- Performance Section -->
+            <div class="spec-section" style="margin-bottom: 25px; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; animation: slideInRight 0.8s ease-out;">
+                <h3 style="color: #f39c12; margin-bottom: 10px;">Performance</h3>
+                <div class="spec-detail">0-100 kmph: <strong>9.8 seconds</strong></div>
+                <div class="spec-detail">Top Speed: <strong>190 kmph</strong></div>
+                <div class="spec-detail">City Mileage: <strong>16.8 kmpl</strong></div>
+                <div class="spec-detail">Highway Mileage: <strong>21.4 kmpl</strong></div>
+            </div>
+
+            <!-- Dimensions Section -->
+            <div class="spec-section" style="margin-bottom: 25px; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; animation: slideInRight 1.0s ease-out;">
+                <h3 style="color: #9b59b6; margin-bottom: 10px;">Dimensions</h3>
+                <div class="spec-detail">Length: <strong>4300 mm</strong></div>
+                <div class="spec-detail">Width: <strong>1790 mm</strong></div>
+                <div class="spec-detail">Height: <strong>1635 mm</strong></div>
+                <div class="spec-detail">Kerb Weight: <strong>1245 kg</strong></div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="spec-section" style="margin-bottom: 25px; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; animation: slideInRight 1.2s ease-out;">
+                <h3 style="color: #1abc9c; margin-bottom: 10px;">Key Features</h3>
+                <div class="spec-detail">• Panoramic Sunroof</div>
+                <div class="spec-detail">• 10.25" Touchscreen</div>
+                <div class="spec-detail">• Wireless Phone Charging</div>
+                <div class="spec-detail">• 360° Camera</div>
+                <div class="spec-detail">• Ventilated Front Seats</div>
+                <div class="spec-detail">• BOSE Premium Audio</div>
+            </div>
+
+            <!-- Safety Section -->
+            <div class="spec-section" style="margin-bottom: 25px; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; animation: slideInRight 1.4s ease-out;">
+                <h3 style="color: #e67e22; margin-bottom: 10px;">Safety</h3>
+                <div class="spec-detail">• 6 Airbags</div>
+                <div class="spec-detail">• Electronic Stability Control</div>
+                <div class="spec-detail">• Hill Start Assist</div>
+                <div class="spec-detail">• Tyre Pressure Monitor</div>
+                <div class="spec-detail">• ISOFIX Child Seat Mounts</div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Add necessary animations and styles */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .spec-detail {
+            margin: 8px 0;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: #ecf0f1;
+        }
+
+        .floating-info {
+            color: white;
+            font-size: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .spec-section:hover {
+            background: rgba(255,255,255,0.08) !important;
+            transform: translateX(5px);
+            transition: all 0.3s ease;
+        }
+
+        /* Smooth transitions for view switching */
+        .main-view, .detail-view {
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+
+    <script>
+        // Enhanced navigation with smooth transitions
+        const navButton = document.getElementById('navButton');
+        const mainView = document.getElementById('mainView');
+        const detailView = document.getElementById('detailView');
+        let isMainView = true;
+
+        navButton.addEventListener('click', function() {
+            // Add click animation to button
+            navButton.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                navButton.style.transform = 'translateY(-2px)';
+            }, 100);
+
+            if (isMainView) {
+                // Switch to detail view
+                mainView.style.opacity = '0';
+                setTimeout(() => {
+                    mainView.style.display = 'none';
+                    detailView.style.display = 'flex';
+                    detailView.style.opacity = '0';
+                    setTimeout(() => {
+                        detailView.style.opacity = '1';
+                    }, 50);
+                }, 250);
+                
+                navButton.textContent = 'Back to Main';
+                navButton.style.background = 'linear-gradient(135deg, #e74c3c, #c0392b)';
+            } else {
+                // Switch to main view
+                detailView.style.opacity = '0';
+                setTimeout(() => {
+                    detailView.style.display = 'none';
+                    mainView.style.display = 'flex';
+                    mainView.style.opacity = '0';
+                    setTimeout(() => {
+                        mainView.style.opacity = '1';
+                    }, 50);
+                }, 250);
+                
+                navButton.textContent = 'View Details';
+                navButton.style.background = 'linear-gradient(135deg, #3498db, #2980b9)';
+            }
+            isMainView = !isMainView;
+        });
+
+        // Add some interactive hover effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const specSections = document.querySelectorAll('.spec-section');
+            specSections.forEach((section, index) => {
+                section.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(10px) scale(1.02)';
+                });
+                section.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
